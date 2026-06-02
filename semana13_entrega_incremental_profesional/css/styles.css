@@ -1,0 +1,765 @@
+/*
+  ============================================================================
+  SEMANA 13 - ENTREGA INCREMENTAL
+  Archivo: styles.css
+  Función: controlar el diseño visual, la legibilidad, la jerarquía visual,
+  la respuesta en dispositivos móviles y la experiencia de usuario.
+
+  Lee este archivo con calma. No solo cambia colores: observa cómo cada bloque
+  apoya la claridad de la interfaz y la facilidad de uso.
+  ============================================================================
+*/
+
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef5ff;
+  --text: #172033;
+  --muted: #61708a;
+  --primary: #1d4ed8;
+  --primary-dark: #173ea8;
+  --secondary: #0f766e;
+  --danger: #b42318;
+  --warning: #b45309;
+  --success: #047857;
+  --border: #d8e2f0;
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.11);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --max-width: 1180px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --surface-soft: #101b31;
+  --text: #e5eefc;
+  --muted: #9ab0d0;
+  --primary: #60a5fa;
+  --primary-dark: #3b82f6;
+  --secondary: #2dd4bf;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --success: #34d399;
+  --border: #243248;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+kbd {
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+}
+
+/*
+  BLOQUE: Encabezado y navegación
+  Propósito UX: ubicar al usuario dentro del proyecto y darle accesos rápidos.
+*/
+.hero {
+  background:
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.28), transparent 28rem),
+    linear-gradient(135deg, #0f172a 0%, #173ea8 52%, #0f766e 100%);
+  color: #fff;
+  padding: 1rem 1.25rem 4rem;
+}
+
+.topbar,
+.hero__content,
+.section,
+.footer {
+  width: min(100%, var(--max-width));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.8rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 800;
+}
+
+.brand small {
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.topbar__links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.topbar__links a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.topbar__links a:hover,
+.topbar__links a:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 4.5rem 0 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: #a7f3d0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+h1 {
+  max-width: 820px;
+  font-size: clamp(2.3rem, 5vw, 4.7rem);
+  letter-spacing: -0.06em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+.hero__lead {
+  max-width: 720px;
+  margin: 1.3rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.13rem;
+}
+
+.hero__actions,
+.button-row,
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.hero__actions {
+  margin-top: 1.8rem;
+}
+
+.hero__panel {
+  padding: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.hero__panel p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mini-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/*
+  BLOQUE: Botones
+  Propósito UX: usar colores y jerarquía para indicar acciones principales,
+  secundarias y peligrosas.
+*/
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.28);
+  outline-offset: 3px;
+}
+
+.button--primary {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28);
+}
+
+.button--primary:hover {
+  background: var(--primary-dark);
+}
+
+.button--secondary {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.button--danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.button--ghost {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/*
+  BLOQUE: Secciones y tarjetas
+  Propósito UX: separar visualmente los módulos para que el estudiante entienda
+  qué parte corresponde a guía, formulario, pruebas y registros.
+*/
+.section {
+  padding: 4rem 1.25rem;
+}
+
+.section--soft {
+  max-width: none;
+  width: 100%;
+  padding-left: max(1.25rem, calc((100% - var(--max-width)) / 2));
+  padding-right: max(1.25rem, calc((100% - var(--max-width)) / 2));
+  background: var(--surface-soft);
+}
+
+.section__header {
+  max-width: 820px;
+  margin-bottom: 1.6rem;
+}
+
+.section__header p:last-child {
+  color: var(--muted);
+}
+
+.section__header--row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2rem;
+  max-width: none;
+}
+
+.card,
+.step-card,
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card {
+  padding: 1.35rem;
+}
+
+.card__header {
+  margin-bottom: 1.2rem;
+}
+
+.card__header p:last-child {
+  color: var(--muted);
+}
+
+.steps,
+.stats-grid,
+.test-grid,
+.checklist-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.step-card {
+  padding: 1.2rem;
+}
+
+.step-card__number {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 900;
+}
+
+.step-card p,
+.feature-list,
+.checklist-card li,
+.event-log,
+.test-results,
+.filters label,
+.field small {
+  color: var(--muted);
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+  padding: 1.2rem;
+}
+
+.stat-card__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  display: block;
+  margin: 0.45rem 0;
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+/*
+  BLOQUE: Formulario
+  Propósito UX: agrupar campos, mantener espacio suficiente y mostrar errores
+  cerca del campo que debe corregirse.
+*/
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.78rem 0.86rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--danger);
+  background: rgba(180, 35, 24, 0.08);
+}
+
+.field.has-success input,
+.field.has-success select,
+.field.has-success textarea {
+  border-color: var(--success);
+}
+
+.error-message {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.checkbox-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.checkbox-field input {
+  width: 20px;
+  min-height: 20px;
+  margin-top: 0.15rem;
+}
+
+.checkbox-field .error-message {
+  grid-column: 2;
+}
+
+/* MEJORA INCREMENTAL: Contador de caracteres */
+.field-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.char-counter {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.char-counter.near-limit {
+  color: var(--warning);
+}
+
+.char-counter.at-limit {
+  color: var(--danger);
+}
+
+.form-actions {
+  margin-top: 1.2rem;
+}
+
+.alert {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 800;
+}
+
+.alert.is-visible {
+  display: block;
+}
+
+.alert--success {
+  color: #064e3b;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.alert--error {
+  color: #7f1d1d;
+  background: rgba(248, 113, 113, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+}
+
+.alert--info {
+  color: #1e3a8a;
+  background: rgba(96, 165, 250, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+.support-card {
+  position: sticky;
+  top: 1rem;
+}
+
+.feature-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/*
+  BLOQUE: Pruebas, filtros y tabla
+*/
+.test-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.test-results {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.test-result {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.test-result--pass {
+  color: #064e3b;
+  background: #d1fae5;
+}
+
+.test-result--fail {
+  color: #7f1d1d;
+  background: #fee2e2;
+}
+
+.event-log {
+  max-height: 220px;
+  overflow: auto;
+  margin: 0.7rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 980px;
+}
+
+caption {
+  text-align: left;
+  padding-bottom: 0.8rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.82rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: #334155;
+  background: #f8fbff;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.table-actions button {
+  min-height: 34px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.table-actions .edit {
+  color: #1e3a8a;
+  background: rgba(96, 165, 250, 0.18);
+}
+
+.table-actions .delete {
+  color: #7f1d1d;
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #075985;
+  background: rgba(224, 242, 254, 0.95);
+}
+
+.theme-toggle {
+  min-width: 130px;
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.checklist-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.checklist-card ul {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.footer {
+  padding: 2rem 1.25rem 3rem;
+  color: var(--muted);
+}
+
+/*
+  BLOQUE: Responsive
+  Propósito UX: permitir que el sitio funcione en pantallas pequeñas.
+*/
+@media (max-width: 1000px) {
+  .hero__content,
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .support-card {
+    position: static;
+  }
+
+  .steps,
+  .stats-grid,
+  .test-grid,
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section__header--row {
+    display: block;
+  }
+
+  .section__header--row .button-row {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar__links {
+    justify-content: flex-start;
+  }
+
+  .hero__content {
+    padding-top: 2.5rem;
+  }
+
+  .steps,
+  .stats-grid,
+  .test-grid,
+  .checklist-grid,
+  .form-grid,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .step-card,
+  .stat-card {
+    border-radius: var(--radius-md);
+  }
+}

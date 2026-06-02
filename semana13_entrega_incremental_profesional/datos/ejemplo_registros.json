@@ -1,0 +1,26 @@
+[
+  {
+    "fullName": "Ana María Ríos",
+    "age": 16,
+    "phone": "3105551201",
+    "email": "ana.rios@correo.com",
+    "municipality": "El Progreso",
+    "institution": "I.E. Rural El Progreso",
+    "workshop": "agricultura",
+    "modality": "presencial",
+    "notes": "Participa en el semillero ambiental.",
+    "consent": true
+  },
+  {
+    "fullName": "Carlos Andrés Peña",
+    "age": 18,
+    "phone": "3205551488",
+    "email": "carlos.pena@correo.com",
+    "municipality": "La Esperanza",
+    "institution": "Grupo Juvenil Rural",
+    "workshop": "tecnologia",
+    "modality": "mixta",
+    "notes": "Quiere apoyar la página comunitaria.",
+    "consent": true
+  }
+]

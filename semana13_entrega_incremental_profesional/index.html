@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semana 13 | Entrega incremental - Formularios, datos y UX</title>
+  <meta
+    name="description"
+    content="Proyecto académico para practicar validación de formularios, integridad de datos y experiencia de usuario en HTML, CSS y JavaScript."
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!--
+    ================================================================
+    BLOQUE 1: ENCABEZADO DE LA APLICACIÓN
+    ================================================================
+    Este bloque presenta el contexto del proyecto. En una aplicación real,
+    el encabezado ayuda al usuario a entender qué sistema está usando,
+    cuál es su propósito y qué acciones principales puede realizar.
+  -->
+  <header class="hero" id="inicio">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand__logo" aria-hidden="true">S13</span>
+        <span>
+          <strong>Entrega incremental</strong>
+          <small>Validación · Datos · UX</small>
+        </span>
+      </a>
+
+      <div class="topbar__links">
+        <a href="#guia">Guía</a>
+        <a href="#formulario">Formulario</a>
+        <a href="#pruebas">Pruebas</a>
+        <a href="#registros">Registros</a>
+        <a href="#checklist">Checklist</a>
+      </div>
+
+      <button
+        class="button button--secondary theme-toggle"
+        type="button"
+        id="themeToggle"
+        aria-pressed="false"
+      >
+        Modo oscuro
+      </button>
+    </nav>
+
+    <section class="hero__content">
+      <div>
+        <p class="eyebrow">Semana 13 · Actividad 3</p>
+        <h1>Registro Inteligente de Talleres Comunitarios</h1>
+        <p class="hero__lead">
+          Construye una versión funcional del sitio: valida los datos, guarda registros,
+          verifica duplicados, prueba la aplicación y documenta la entrega.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#formulario">Empezar la práctica</a>
+          <a class="button button--ghost" href="docs/01_LEE_PRIMERO.md">Leer guía</a>
+        </div>
+      </div>
+
+      <aside class="hero__panel" aria-label="Resumen del reto">
+        <h2>Reto incremental</h2>
+        <p>
+          Esta versión debe demostrar funcionalidad, integración correcta,
+          validaciones operativas, calidad visual y usabilidad básica.
+        </p>
+        <ul class="mini-list">
+          <li>Formulario validado</li>
+          <li>Registros persistentes</li>
+          <li>Filtros y estadísticas</li>
+          <li>Evidencias de pruebas</li>
+        </ul>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <!--
+      ================================================================
+      BLOQUE 2: GUÍA DE TRABAJO PARA EL ESTUDIANTE
+      ================================================================
+      Esta sección no es solo decorativa. Funciona como una guía rápida
+      dentro del sitio para que el estudiante sepa qué hacer antes,
+      durante y después de modificar el código.
+    -->
+    <section class="section section--soft" id="guia">
+      <div class="section__header">
+        <p class="eyebrow">Ruta de trabajo</p>
+        <h2>Lee, ejecuta, modifica, prueba y entrega</h2>
+        <p>
+          Sigue estos pasos en orden. La idea es que no solo uses el proyecto,
+          sino que comprendas cómo está construido.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step-card">
+          <span class="step-card__number">1</span>
+          <h3>Explora</h3>
+          <p>Abre `index.html`, `styles.css` y `app.js`. Identifica estructura, diseño y lógica.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__number">2</span>
+          <h3>Ejecuta</h3>
+          <p>Abre el proyecto con Live Server y prueba el formulario sin modificarlo.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__number">3</span>
+          <h3>Comprueba</h3>
+          <p>Ingresa datos válidos, inválidos y duplicados. Observa los mensajes del sistema.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__number">4</span>
+          <h3>Mejora</h3>
+          <p>Agrega una mejora incremental: campo nuevo, validación, diseño o reporte.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__number">5</span>
+          <h3>Documenta</h3>
+          <p>Completa checklist, matriz de pruebas, bitácora e informe final.</p>
+        </article>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      BLOQUE 3: PANEL DE ESTADÍSTICAS
+      ================================================================
+      Estas tarjetas permiten observar el resultado de los datos registrados.
+      En UX, una buena aplicación no solo recolecta información: también la
+      presenta de forma comprensible para apoyar decisiones.
+    -->
+    <section class="section stats-grid" aria-label="Estadísticas del sistema">
+      <article class="stat-card">
+        <span class="stat-card__label">Total de inscritos</span>
+        <strong id="statTotal">0</strong>
+        <small>Registros guardados localmente</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__label">Taller con más demanda</span>
+        <strong id="statTopWorkshop">Sin datos</strong>
+        <small>Según registros actuales</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__label">Edad promedio</span>
+        <strong id="statAverageAge">0</strong>
+        <small>Calculada automáticamente</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-card__label">Última acción</span>
+        <strong id="statLastAction">Sin acciones</strong>
+        <small>Registro de actividad</small>
+      </article>
+    </section>
+
+    <!--
+      ================================================================
+      BLOQUE 4: FORMULARIO PRINCIPAL
+      ================================================================
+      Aquí se recolectan los datos. Cada campo está asociado a una etiqueta,
+      un mensaje de ayuda y un contenedor de error. Esto mejora accesibilidad
+      y experiencia de usuario.
+    -->
+    <section class="section app-layout" id="formulario">
+      <article class="card form-card">
+        <div class="card__header">
+          <p class="eyebrow">Módulo principal</p>
+          <h2>Formulario de inscripción</h2>
+          <p>
+            Completa los datos. El sistema validará formato, obligatoriedad,
+            duplicados e integridad antes de guardar.
+          </p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Nombre completo</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="Ejemplo: Laura Gómez"
+                aria-describedby="fullNameHelp fullNameError"
+              />
+              <small id="fullNameHelp">Debe tener mínimo 3 caracteres y no puede quedar vacío.</small>
+              <p class="error-message" id="fullNameError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="age">Edad</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                inputmode="numeric"
+                min="13"
+                max="100"
+                placeholder="Ejemplo: 16"
+                aria-describedby="ageHelp ageError"
+              />
+              <small id="ageHelp">Para esta actividad, la edad mínima permitida es 13 años.</small>
+              <p class="error-message" id="ageError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Celular</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="Ejemplo: 3001234567"
+                maxlength="10"
+                aria-describedby="phoneHelp phoneError"
+              />
+              <small id="phoneHelp">Debe tener exactamente 10 dígitos numéricos.</small>
+              <p class="error-message" id="phoneError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Ejemplo: estudiante@correo.com"
+                aria-describedby="emailHelp emailError"
+              />
+              <small id="emailHelp">Se usa para confirmar la inscripción.</small>
+              <p class="error-message" id="emailError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="municipality">Municipio o vereda</label>
+              <input
+                id="municipality"
+                name="municipality"
+                type="text"
+                placeholder="Ejemplo: El Progreso"
+                aria-describedby="municipalityHelp municipalityError"
+              />
+              <small id="municipalityHelp">Ayuda a contextualizar los registros por territorio.</small>
+              <p class="error-message" id="municipalityError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="institution">Institución o grupo</label>
+              <input
+                id="institution"
+                name="institution"
+                type="text"
+                placeholder="Ejemplo: I.E. Rural El Progreso"
+                aria-describedby="institutionHelp institutionError"
+              />
+              <small id="institutionHelp">Permite organizar participantes por grupo o institución.</small>
+              <p class="error-message" id="institutionError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="workshop">Taller de interés</label>
+              <select id="workshop" name="workshop" aria-describedby="workshopHelp workshopError">
+                <option value="">Selecciona una opción</option>
+                <option value="agricultura">Agricultura sostenible</option>
+                <option value="tecnologia">Tecnología para la comunidad</option>
+                <option value="emprendimiento">Emprendimiento rural</option>
+                <option value="datos">Datos y registros productivos</option>
+              </select>
+              <small id="workshopHelp">Este dato permite generar estadísticas por taller.</small>
+              <p class="error-message" id="workshopError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="modality">Modalidad</label>
+              <select id="modality" name="modality" aria-describedby="modalityHelp modalityError">
+                <option value="">Selecciona una opción</option>
+                <option value="presencial">Presencial</option>
+                <option value="virtual">Virtual</option>
+                <option value="mixta">Mixta</option>
+              </select>
+              <small id="modalityHelp">Ayuda a planificar recursos y logística.</small>
+              <p class="error-message" id="modalityError" aria-live="polite"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="notes">Observaciones</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                maxlength="180"
+                placeholder="Escribe una observación opcional. Máximo 180 caracteres."
+                aria-describedby="notesHelp notesError notesCounter"
+              ></textarea>
+              <div class="field-footer">
+                <small id="notesHelp">Campo opcional. No debe superar 180 caracteres.</small>
+                <small id="notesCounter" class="char-counter">0/180</small>
+              </div>
+              <p class="error-message" id="notesError" aria-live="polite"></p>
+            </div>
+
+            <div class="field field--full checkbox-field">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="consentError" />
+              <label for="consent">
+                Confirmo que los datos ingresados son correctos y serán usados solo para la actividad académica.
+              </label>
+              <p class="error-message" id="consentError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button--primary" type="submit" id="submitButton">Guardar inscripción</button>
+            <button class="button button--secondary" type="button" id="resetButton">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <div class="alert" id="formAlert" role="status" aria-live="polite"></div>
+      </article>
+
+      <!--
+        ================================================================
+        BLOQUE 5: PANEL DE APOYO UX
+        ================================================================
+        Este panel explica al estudiante por qué existen mensajes, ayudas,
+        validaciones y confirmaciones. Es una forma de documentar el propósito
+        de la interfaz dentro de la misma aplicación.
+      -->
+      <aside class="card support-card">
+        <div class="card__header">
+          <p class="eyebrow">Comprende el diseño</p>
+          <h2>¿Por qué este formulario es más profesional?</h2>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <strong>Etiquetas visibles:</strong>
+            cada campo tiene un nombre claro para evitar confusión.
+          </li>
+          <li>
+            <strong>Mensajes de ayuda:</strong>
+            antes de escribir, el usuario conoce el formato esperado.
+          </li>
+          <li>
+            <strong>Errores específicos:</strong>
+            no dice solo “error”; explica qué se debe corregir.
+          </li>
+          <li>
+            <strong>Control de duplicados:</strong>
+            protege la integridad de los datos registrados.
+          </li>
+          <li>
+            <strong>Persistencia local:</strong>
+            los registros se conservan aunque se recargue la página.
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!--
+      ================================================================
+      BLOQUE 6: ZONA DE PRUEBAS
+      ================================================================
+      Esta sección facilita probar casos válidos, inválidos y duplicados.
+      En desarrollo de software, probar no es opcional: es parte del proceso
+      para demostrar que el producto funciona y cumple requisitos.
+    -->
+    <section class="section section--soft" id="pruebas">
+      <div class="section__header">
+        <p class="eyebrow">Pruebas funcionales</p>
+        <h2>Zona de pruebas rápidas</h2>
+        <p>
+          Usa estos botones para cargar datos de ejemplo, ejecutar pruebas automáticas básicas
+          y observar la respuesta del sistema.
+        </p>
+      </div>
+
+      <div class="test-grid">
+        <article class="card">
+          <h3>Datos de ejemplo</h3>
+          <p>Rellena el formulario con información válida o inválida para comprobar validaciones.</p>
+          <div class="button-row">
+            <button class="button button--secondary" type="button" id="fillValidButton">Cargar ejemplo válido</button>
+            <button class="button button--secondary" type="button" id="fillInvalidButton">Cargar ejemplo inválido</button>
+            <button class="button button--secondary" type="button" id="fillDuplicateButton">Probar duplicado</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Pruebas automáticas básicas</h3>
+          <p>
+            Ejecuta pruebas sobre las reglas de validación. Esto no reemplaza las pruebas manuales,
+            pero ayuda a verificar la lógica principal.
+          </p>
+          <button class="button button--primary" type="button" id="runTestsButton">Ejecutar pruebas</button>
+          <div id="testResults" class="test-results" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h3>Registro de eventos</h3>
+          <p>Observa las acciones recientes del sistema. Úsalo como apoyo para tus evidencias.</p>
+          <ol id="eventLog" class="event-log"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      BLOQUE 7: TABLA DE REGISTROS
+      ================================================================
+      Después de validar y guardar, los datos se muestran en una tabla.
+      Esta tabla permite consultar, filtrar, editar y eliminar registros.
+    -->
+    <section class="section" id="registros">
+      <div class="section__header section__header--row">
+        <div>
+          <p class="eyebrow">Gestión de datos</p>
+          <h2>Registros guardados</h2>
+          <p>
+            Aquí se muestran los datos guardados en `localStorage`. Puedes buscar, filtrar,
+            editar, eliminar y exportar.
+          </p>
+        </div>
+        <div class="button-row">
+          <button class="button button--secondary" type="button" id="seedButton">Cargar datos de muestra</button>
+          <button class="button button--secondary" type="button" id="exportJsonButton">Exportar JSON</button>
+          <button class="button button--secondary" type="button" id="exportCsvButton">Exportar CSV</button>
+          <button class="button button--danger" type="button" id="clearAllButton">Borrar todo</button>
+        </div>
+      </div>
+
+      <div class="filters card">
+        <div class="field">
+          <label for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Nombre, correo, municipio o celular" />
+        </div>
+        <div class="field">
+          <label for="workshopFilter">Filtrar por taller</label>
+          <select id="workshopFilter">
+            <option value="">Todos los talleres</option>
+            <option value="agricultura">Agricultura sostenible</option>
+            <option value="tecnologia">Tecnología para la comunidad</option>
+            <option value="emprendimiento">Emprendimiento rural</option>
+            <option value="datos">Datos y registros productivos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortSelect">Ordenar</label>
+          <select id="sortSelect">
+            <option value="recent">Más recientes primero</option>
+            <option value="name">Nombre A-Z</option>
+            <option value="workshop">Taller A-Z</option>
+            <option value="age">Edad menor a mayor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper card">
+        <table>
+          <caption>Listado de participantes inscritos</caption>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Celular</th>
+              <th>Correo</th>
+              <th>Municipio</th>
+              <th>Taller</th>
+              <th>Modalidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">Aún no hay registros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      BLOQUE 8: CHECKLIST DE ENTREGA
+      ================================================================
+      Esta sección acompaña la evidencia de la actividad. Permite que el
+      estudiante revise qué debe entregar y qué criterios debe cumplir.
+    -->
+    <section class="section section--soft" id="checklist">
+      <div class="section__header">
+        <p class="eyebrow">Entrega en Moodle</p>
+        <h2>Checklist de requisitos</h2>
+        <p>
+          Marca mentalmente estos puntos antes de entregar. La versión final debe ser funcional,
+          demostrable y estar documentada.
+        </p>
+      </div>
+
+      <div class="checklist-grid">
+        <article class="card checklist-card">
+          <h3>Funcionalidad</h3>
+          <ul>
+            <li>El formulario guarda registros válidos.</li>
+            <li>La tabla muestra los inscritos.</li>
+            <li>Se pueden buscar y filtrar registros.</li>
+            <li>La exportación JSON o CSV funciona.</li>
+          </ul>
+        </article>
+        <article class="card checklist-card">
+          <h3>Validación e integridad</h3>
+          <ul>
+            <li>No permite campos obligatorios vacíos.</li>
+            <li>Valida correo, edad y celular.</li>
+            <li>Evita duplicados por correo o celular.</li>
+            <li>Muestra mensajes de error claros.</li>
+          </ul>
+        </article>
+        <article class="card checklist-card">
+          <h3>UX y presentación</h3>
+          <ul>
+            <li>El diseño es claro y legible.</li>
+            <li>Funciona en computador y celular.</li>
+            <li>Los botones tienen acciones comprensibles.</li>
+            <li>El usuario recibe confirmaciones visibles.</li>
+          </ul>
+        </article>
+        <article class="card checklist-card">
+          <h3>Evidencias</h3>
+          <ul>
+            <li>Checklist completado.</li>
+            <li>Matriz de pruebas diligenciada.</li>
+            <li>Bitácora de cambios.</li>
+            <li>Capturas de pantalla y consola.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Proyecto académico · Semana 13 · Validación de formularios, integridad de datos y experiencia de usuario.
+    </p>
+    <p>
+      Recomendación: abre la consola del navegador con <kbd>F12</kbd> para observar mensajes técnicos durante las pruebas.
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "caso": "Formulario válido",
+    "datos": {
+      "fullName": "Persona Válida",
+      "age": 18,
+      "phone": "3111111111",
+      "email": "persona@correo.com",
+      "municipality": "Municipio",
+      "institution": "Institución Educativa",
+      "workshop": "tecnologia",
+      "modality": "presencial",
+      "notes": "",
+      "consent": true
+    },
+    "esperado": "Debe permitir guardar"
+  },
+  {
+    "caso": "Celular inválido",
+    "datos": {
+      "phone": "abc123"
+    },
+    "esperado": "Debe mostrar error de celular"
+  },
+  {
+    "caso": "Correo inválido",
+    "datos": {
+      "email": "correo-mal"
+    },
+    "esperado": "Debe mostrar error de correo"
+  }
+]
